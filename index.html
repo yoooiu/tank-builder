@@ -122,6 +122,24 @@
   .style-body p{font-size:12.5px; margin:7px 0 0; line-height:1.45}
   .style-card .tick{box-shadow:0 0 0 2px #fff}
   .photo-note{margin:12px 0 0; font-size:12px; line-height:1.45; color:var(--ink-500)}
+  .tank-check .fix:hover{background:#fff0d6}
+
+  /* Size facts: floor space, wall space and the height you look at. */
+  .size-info{display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:10px;
+    margin:14px 0 0; padding:12px 14px; border-radius:12px; background:var(--aqua-50);
+    border:1px solid var(--aqua-100)}
+  .size-info b{display:block; font-size:15px; color:var(--ink-900); letter-spacing:-.01em}
+  .size-info span{display:block; font-size:11.5px; color:var(--ink-500); line-height:1.35; margin-top:1px}
+  .measure{margin:8px 0 0; padding-left:20px; font-size:13px; color:var(--ink-700); line-height:1.6}
+  .measure li{margin-bottom:4px}
+
+  /* Checks that keep a build workable. */
+  .tank-checks{display:grid; gap:8px; margin-top:18px}
+  .tank-check{display:flex; gap:10px; align-items:center; padding:11px 13px; border-radius:12px;
+    background:#fff7e9; border:1px solid #f0d3a4; font-size:12.5px; line-height:1.45; color:#6d4700}
+  .tank-check b{display:block; font-size:13px; color:var(--ink-900); margin-bottom:2px}
+  .tank-check .fix{margin-left:auto; flex:none; border:1px solid #c98b2a; background:#fff; color:#6d4700;
+    border-radius:999px; padding:7px 12px; font-family:inherit; font-size:12px; font-weight:700; cursor:pointer}
   .thumb-planted{background:linear-gradient(135deg,#0b6479,#3ccfdd)}
   .thumb-iwagumi{background:linear-gradient(135deg,#5d7a86,#b8cdd3)}
   .thumb-community{background:linear-gradient(135deg,#0e8ba0,#8ce8f0)}
@@ -463,6 +481,9 @@
     .live-total .lt-note{display:none}
     .live-total .lt-side{margin-left:0; width:100%; justify-content:space-between}
     .budget-sample{gap:11px; padding:10px}
+    .tank-check{flex-wrap:wrap; align-items:flex-start}
+    .tank-check .fix{margin-left:0}
+    .size-info{padding:11px 12px}
     .budget-sample img{width:84px; height:60px}
   }
   @media (max-width:430px){
@@ -765,6 +786,28 @@
               <div class="litres-out" id="dimLitres">Enter all three dimensions to see the volume.</div>
               <p class="dims-help">Not sure about the height? A standard tank is 45–50 cm tall. We confirm the exact build before the quote.</p>
             </div>
+
+            <div class="group" id="cabinetGroup">
+              <div class="group-label">Cabinet height</div>
+              <div class="chips" data-single="cabinet">
+                <button class="chip" data-value="70">70 cm</button>
+                <button class="chip" data-value="80">80 cm</button>
+                <button class="chip" data-value="90">90 cm</button>
+              </div>
+              <p class="equip-note">An 80 cm cabinet puts the top of the tank near eye level for most adults.</p>
+            </div>
+
+            <div class="size-info" id="sizeInfo" hidden></div>
+
+            <details class="fold" id="measureFold">
+              <summary>How to measure your space</summary>
+              <ol class="measure">
+                <li>Measure the wall or counter where the tank will stand.</li>
+                <li>Keep 10 cm free at each end for the pipes and your hands.</li>
+                <li>Check the door and the stairs. The cabinet comes in one piece.</li>
+                <li>Find the nearest power socket. The pump, the light and the heater need one strip.</li>
+              </ol>
+            </details>
           </section>
 
           <!-- STEP 4: STYLE -->
@@ -939,6 +982,7 @@
               <span><strong>Let our team design the whole build</strong>
               <span>Most customers choose this. We pick the planting, hardscape and stocking to suit the tank and your budget.</span></span>
             </label>
+            <div class="tank-checks" id="tankChecks" hidden></div>
           </section>
 
           <!-- STEP 6: FINISH -->
@@ -1103,6 +1147,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     dims: { l:null, w:null, h:null },
     style: null,
     hardscape: [], plants: 'none', fish: [], team: false,
+    cabinet: '80',            // cabinet height in cm, for the total height
     mode: 'style',            // 'style' = locked presets | 'custom' = full control
     sandDepth: '6',           // substrate depth in cm
     stones: { seiryu:0, dragon:0, lava:0 },
@@ -1196,6 +1241,94 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     cleanup:['60','90','120','150','180']
   };
 
+  /* ---------- size facts, and the checks that keep a build workable ---------- */
+
+  // Height of the tank itself: a preset carries it, a custom tank reads it.
+  function tankHeight(sel){
+    const s = sel || state;
+    if (s.size === 'custom') return (s.dims && Number(s.dims.h)) || null;
+    const t = TANK_COST[s.size];
+    return (t && t.dims && t.dims.h) || null;
+  }
+
+  // Floor space, wall space and the height you look at. Shown on the size step.
+  function updateSizeInfo(){
+    const el = document.getElementById('sizeInfo');
+    if (!el) return;
+    const fp = tankFootprint();
+    const h = tankHeight();
+    if (!fp || !h || !fp.l || !fp.w) { el.hidden = true; return; }
+    const cabinet = Number(state.cabinet || 80);
+    el.innerHTML =
+      '<div><b>' + fp.l + ' × ' + fp.w + ' cm</b><span>floor space</span></div>' +
+      '<div><b>' + (fp.l + 20) + ' cm</b><span>wall needed, with 10 cm free each side</span></div>' +
+      '<div><b>' + (h + cabinet) + ' cm</b><span>top of the tank, on an ' + cabinet + ' cm cabinet</span></div>';
+    el.hidden = false;
+  }
+
+  // The water each group needs. 'any' suits every tank.
+  const FISH_WATER = {
+    community:'tropical', angelfish:'tropical', cichlids:'tropical',
+    bettas:'tropical', goldfish:'cold', 'reef-fish':'marine', cleanup:'any'
+  };
+
+  // The light each plant group needs. A stronger light is always fine.
+  const PLANT_NEEDS = { easy:'standard', stems:'planted', carpet:'planted' };
+  const LIGHT_RANK = { own:0, standard:1, planted:2, reef:3 };
+
+  // The biggest tank each filter suits. A shop rule of thumb, not a flow figure.
+  const FILTER_UPTO = { sponge:60, internal:150, canister:400, sump:1000 };
+  const FILTER_LABEL = { sponge:'sponge filter', internal:'internal filter', canister:'canister filter', sump:'sump' };
+
+  // Every check that decides whether this build will work, in one list.
+  function tankChecks(){
+    const out = [];
+    const litres = sizeLitres();
+    const light = state.equip.light;
+    const filter = state.equip.filter;
+
+    if (state.fish.includes('goldfish') && state.equip.heater && state.equip.heater !== 'own') {
+      out.push({ title:'Goldfish need cool water',
+        text:'Keep the tank at 20–22 °C. A preset heater can run too warm, so an adjustable one is safer.' });
+    }
+    if (state.fish.includes('reef-fish') && state.style !== 'reef') {
+      out.push({ title:'Marine fish need salt water',
+        text:'Saltwater fish only live in the marine reef build. Pick that style, or choose freshwater fish.' });
+    }
+    if (state.style === 'reef' && state.planting === 'co2') {
+      out.push({ title:'A reef tank does not use CO₂',
+        text:'Corals need clean salt water and a reef light, not a CO₂ kit.' });
+    }
+
+    const need = state.planting === 'none' ? null : PLANT_NEEDS[state.plants];
+    if (need && light && light !== 'own' && LIGHT_RANK[light] < LIGHT_RANK[need]) {
+      const better = state.style === 'reef' ? 'reef' : 'planted';
+      out.push({ title:'The light is too weak for these plants',
+        text:(state.plants === 'carpet' ? 'Carpet plants' : 'Stem plants') + ' need a stronger light to grow low and green.',
+        fix:{ kind:'light', value:better, label:'Use the ' + (better === 'reef' ? 'reef' : 'planted') + ' LED' } });
+    }
+
+    if (litres && filter && filter !== 'own' && FILTER_UPTO[filter] && litres > FILTER_UPTO[filter]) {
+      const better = litres > FILTER_UPTO.canister ? 'sump' : 'canister';
+      out.push({ title:'The filter is small for this tank',
+        text:'This filter suits up to about ' + FILTER_UPTO[filter] + ' L. Your tank holds about ' + litres + ' L.',
+        fix:{ kind:'filter', value:better, label:'Use the ' + FILTER_LABEL[better] } });
+    }
+    return out;
+  }
+
+  function renderTankChecks(){
+    const el = document.getElementById('tankChecks');
+    if (!el) return;
+    const list = tankChecks();
+    if (!list.length) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = list.map(c =>
+      '<div class="tank-check"><span><b>' + c.title + '</b>' + c.text + '</span>' +
+      (c.fix ? '<button type="button" class="fix" data-fix="' + c.fix.kind + ':' + c.fix.value + '">' + c.fix.label + '</button>' : '') +
+      '</div>').join('');
+  }
+
   // Freshwater groups that make sense in a no-plants tank.
   const NO_PLANT_FISH = ['community','angelfish','cichlids','bettas','goldfish','cleanup'];
 
@@ -1277,11 +1410,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   // Each preset carries its floor size, so sand is priced from real volume.
   const TANK_COST = {
-    '60':  { cost:35000,  scale:0.55, dims:{ l:60,  w:30 } },
-    '90':  { cost:55000,  scale:0.75, dims:{ l:90,  w:40 } },
-    '120': { cost:85000,  scale:1.0,  dims:{ l:120, w:45 } },
-    '150': { cost:125000, scale:1.25, dims:{ l:150, w:50 } },
-    '180': { cost:180000, scale:1.55, dims:{ l:180, w:60 } }
+    '60':  { cost:35000,  scale:0.55, dims:{ l:60,  w:30, h:33 } },
+    '90':  { cost:55000,  scale:0.75, dims:{ l:90,  w:40, h:44 } },
+    '120': { cost:85000,  scale:1.0,  dims:{ l:120, w:45, h:45 } },
+    '150': { cost:125000, scale:1.25, dims:{ l:150, w:50, h:47 } },
+    '180': { cost:180000, scale:1.55, dims:{ l:180, w:60, h:42 } }
   };
 
   // Marine builds cost more on stock, installation and additives.
@@ -2325,6 +2458,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     renderSummary();
   });
 
+  // A check can fix the build in one click: it sets the gear that fits.
+  const tankChecksEl = document.getElementById('tankChecks');
+  if (tankChecksEl) tankChecksEl.addEventListener('click', e => {
+    const btn = e.target.closest('[data-fix]');
+    if (!btn) return;
+    const [kind, value] = btn.dataset.fix.split(':');
+    state.equip[kind] = value;
+    renderSummary();
+    say('Changed the ' + kind + ' to the one that fits this tank.');
+  });
+
   function updatePlantingNote(){
     const note = document.getElementById('plantingNote');
     if (!state.planting) { note.hidden = true; return; }
@@ -2364,6 +2508,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ['Space', state.setting ? labels.setting[state.setting] : null, 0],
       ['Planting', plantingLabel(), 1],
       ['Size', state.size ? sizeText() : null, 2],
+      ['Cabinet', (state.cabinet || '80') + ' cm', 2],
       ['Style', state.planting === 'none' ? 'Skipped · no plants'
         : (state.style ? labels.style[state.style]
           : (state.mode === 'custom' ? 'Custom build · nothing locked' : null)), 3],
@@ -2732,6 +2877,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ['Space', state.setting ? labels.setting[state.setting] : '—'],
       ['Planting', plantingLabel() || '—'],
       ['Size', state.size ? sizeText() : '—'],
+      ['Cabinet', (state.cabinet || '80') + ' cm'],
       ['Style', state.planting === 'none' ? 'Skipped · no plants'
         : (state.style ? labels.style[state.style]
           : (state.mode === 'custom' ? 'Custom build · nothing locked' : '—'))],
@@ -2850,6 +2996,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     state.fish = [];
     state.mode = 'style';
     state.sandDepth = '6';
+    state.cabinet = '80';
     state.stones = { seiryu:0, dragon:0, lava:0 };
     stoneTouched = false;
     state.team = false;
@@ -3088,6 +3235,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     updateShareLinks();
     updateLiveTotal(billLines());
     renderBudgetSample();
+    updateSizeInfo();
+    renderTankChecks();
     saveLocal();
     document.querySelectorAll('.chip').forEach(chip => {
       chip.setAttribute('aria-pressed', chip.classList.contains('is-selected') ? 'true' : 'false');
