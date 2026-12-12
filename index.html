@@ -111,11 +111,17 @@
   }
 
   .style-card{padding:0; overflow:hidden}
-  .style-thumb{height:96px; display:grid; place-items:center; font-size:34px; position:relative}
-  .style-thumb span{position:relative; z-index:2; filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
-  .style-body{padding:12px 14px 14px}
-  .style-body h3{font-size:14px; margin:0 0 2px}
-  .style-body p{font-size:12px; margin:0}
+  .style-thumb{height:142px; display:grid; place-items:center; font-size:34px; position:relative;
+    background:var(--aqua-50); overflow:hidden}
+  .style-thumb img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+    transition:transform .35s ease}
+  .style-card:hover .style-thumb img{transform:scale(1.03)}
+  .style-thumb > span{position:relative; z-index:2; filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
+  .style-body{padding:14px 15px 16px}
+  .style-body h3{font-size:17px; font-weight:800; letter-spacing:-.01em; line-height:1.25; color:var(--teal-700); margin:0}
+  .style-body p{font-size:12.5px; margin:7px 0 0; line-height:1.45}
+  .style-card .tick{box-shadow:0 0 0 2px #fff}
+  .photo-note{margin:12px 0 0; font-size:12px; line-height:1.45; color:var(--ink-500)}
   .thumb-planted{background:linear-gradient(135deg,#0b6479,#3ccfdd)}
   .thumb-iwagumi{background:linear-gradient(135deg,#5d7a86,#b8cdd3)}
   .thumb-community{background:linear-gradient(135deg,#0e8ba0,#8ce8f0)}
@@ -146,8 +152,7 @@
   .helper b{color:var(--ink-900)}
 
   /* The plain name of a style, with the trade name kept under it. */
-  .style-alias{display:block; font-size:11px; font-weight:700; letter-spacing:.05em;
-    text-transform:uppercase; color:var(--ink-500); margin:-3px 0 2px}
+  .style-alias{display:block; font-size:11.5px; font-weight:600; color:var(--ink-500); margin:8px 0 0}
 
   /* One big estimate that sits above the questions and moves as you pick. */
   .live-total{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:0 0 16px;
@@ -774,35 +779,36 @@
             <div class="cards c3">
               <button class="card style-card" data-pick="style" data-value="planted">
                 <span class="tick">✓</span>
-                <span class="style-thumb thumb-planted"><span>🌿</span></span>
-                <span class="style-body"><h3>Lush green garden</h3><span class="style-alias">Planted nature</span><p>Lush greens, wood and stone, calm and natural.</p></span>
+                <span class="style-thumb"><img src="previews/planted.jpg" alt="Planted tank with driftwood, stone and green plants"></span>
+                <span class="style-body"><h3>Lush green garden</h3><p>Lush greens, wood and stone, calm and natural.</p><span class="style-alias">Also called planted nature</span></span>
               </button>
               <button class="card style-card" data-pick="style" data-value="iwagumi">
                 <span class="tick">✓</span>
-                <span class="style-thumb thumb-iwagumi"><span>🪨</span></span>
-                <span class="style-body"><h3>Minimal rocks</h3><span class="style-alias">Iwagumi · Japanese stone garden</span><p>Minimal stone, carpet plants, clean lines.</p></span>
+                <span class="style-thumb"><img src="previews/iwagumi.jpg" alt="Stone-only tank with a low carpet of plants"></span>
+                <span class="style-body"><h3>Minimal rocks</h3><p>Minimal stone, carpet plants, clean lines.</p><span class="style-alias">Also called iwagumi</span></span>
               </button>
               <button class="card style-card" data-pick="style" data-value="community">
                 <span class="tick">✓</span>
-                <span class="style-thumb thumb-community"><span>🐠</span></span>
-                <span class="style-body"><h3>Colourful family tank</h3><span class="style-alias">Community freshwater</span><p>Colourful, easy fish for a family tank.</p></span>
+                <span class="style-thumb"><img src="previews/community.jpg" alt="Community tank with colourful fish and plants"></span>
+                <span class="style-body"><h3>Colourful family tank</h3><p>Colourful, easy fish for a family tank.</p><span class="style-alias">Also called community freshwater</span></span>
               </button>
               <button class="card style-card" data-pick="style" data-value="biotope">
                 <span class="tick">✓</span>
-                <span class="style-thumb thumb-biotope"><span>🌾</span></span>
-                <span class="style-body"><h3>River or lake scene</h3><span class="style-alias">Biotope</span><p>A natural river or lake scene, sand and driftwood.</p></span>
+                <span class="style-thumb"><img src="previews/biotope.jpg" alt="Natural river scene with sand, wood and plants"></span>
+                <span class="style-body"><h3>River or lake scene</h3><p>A natural river or lake scene, sand and driftwood.</p><span class="style-alias">Also called a biotope</span></span>
               </button>
               <button class="card style-card" data-pick="style" data-value="reef">
                 <span class="tick">✓</span>
-                <span class="style-thumb thumb-reef"><span>🪸</span></span>
-                <span class="style-body"><h3>Saltwater reef</h3><span class="style-alias">Marine reef</span><p>Saltwater, corals and reef fish. Premium setup.</p></span>
+                <span class="style-thumb"><img src="previews/reef.jpg" alt="Saltwater reef tank with corals and reef fish"></span>
+                <span class="style-body"><h3>Saltwater reef</h3><p>Saltwater, corals and reef fish. Premium setup.</p><span class="style-alias">Also called a marine reef</span></span>
               </button>
               <button class="card style-card" data-pick="mode" data-value="custom">
                 <span class="tick">✓</span>
                 <span class="style-thumb thumb-custom"><span>🛠️</span></span>
-                <span class="style-body"><h3>Build it myself</h3><span class="style-alias">Custom · nothing locked</span><p>Full control. Nothing is locked, and you pick every stone, plant and fish.</p></span>
+                <span class="style-body"><h3>Build it myself</h3><p>Full control. Nothing is locked, and you pick every stone, plant and fish.</p><span class="style-alias">Your own design</span></span>
               </button>
             </div>
+            <p class="photo-note">Photos show real builds by our team, not your exact tank. We match the size and the budget with you.</p>
           </section>
 
           <!-- STEP 5: INSIDE -->
