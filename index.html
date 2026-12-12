@@ -133,6 +133,17 @@
   .measure{margin:8px 0 0; padding-left:20px; font-size:13px; color:var(--ink-700); line-height:1.6}
   .measure li{margin-bottom:4px}
 
+  /* A front view drawn to scale from the choices made so far. */
+  .front-view{margin:0 0 18px; padding:12px 14px 11px; border-radius:14px;
+    background:linear-gradient(180deg,#082c39,#0b3a4a); border:1px solid #0a2a36}
+  .front-view figcaption{font-size:10.5px; font-weight:800; letter-spacing:.11em; text-transform:uppercase;
+    color:#8fd3e0; margin:0 0 8px}
+  .front-view svg{display:block; width:100%; height:auto}
+  .fv-legend{display:flex; justify-content:space-between; gap:10px; margin:7px 0 0;
+    font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:#8fd3e0}
+  .fv-caption{margin:9px 0 0; font-size:11.5px; line-height:1.45; color:#a9d6de}
+  .fv-empty{margin:0; font-size:12.5px; color:#a9d6de}
+
   /* Checks that keep a build workable. */
   .tank-checks{display:grid; gap:8px; margin-top:18px}
   .tank-check{display:flex; gap:10px; align-items:center; padding:11px 13px; border-radius:12px;
@@ -265,6 +276,10 @@
   .co2-included .lock{font-size:16px; line-height:1.2}
   .co2-included strong{display:block; font-size:13px; color:var(--ink-900); margin-bottom:2px}
   .co2-included span{font-size:12px; color:var(--ink-500); line-height:1.4}
+  .co2-toggle{margin-top:8px; display:inline-block; border:1.5px solid var(--teal-700); background:var(--white);
+    color:var(--teal-700); font:inherit; font-size:12px; font-weight:800; padding:6px 10px; border-radius:9px;
+    cursor:pointer; line-height:1.2}
+  .co2-toggle:hover{background:#eaf4f6}
 
   .size-custom{margin-top:10px}
   .dims{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; max-width:620px; margin-top:8px}
@@ -554,7 +569,7 @@
     body{background:#fff; color:#000; font-size:11px}
     .mock-note,header.top,nav.mini,.hero,.stepper,.step-now,.summary,.sum-mobile,.help-card,
     .nav-row,.fit-panel,.print-actions,.action-msg,.compare-box,.photo-box,.photo-pick,.skip,
-    .live-total,.helper,.budget-sample,.next-steps,
+    .live-total,.helper,.budget-sample,.next-steps,.front-view,
     #navRow,#floorGroup,.inside-note,.field-error{display:none!important}
     .builder{display:block; grid-template-columns:1fr}
     .shell{padding:0; max-width:none; margin:0}
@@ -681,15 +696,22 @@
           <!-- STEP 2: PLANTING -->
           <section class="step" data-step="1">
             <h2>Do you want a planted tank?</h2>
-            <p class="sub">This decides the whole build. Planted tanks need CO₂ and a style; a no-plants tank skips the style step, and you enter your own dimensions.</p>
-            <p class="helper"><span class="ico" aria-hidden="true">💡</span><span>CO₂ is the gas that plants need. We give you the full kit, so you do not buy parts. Not sure? Pick <b>No plants</b> for the easiest upkeep.</span></p>
-            <div class="cards c2">
+            <p class="sub">This decides the whole build. Live plants can run with CO₂ or without it. A no-plants tank skips the style step, and you enter your own dimensions.</p>
+            <p class="helper"><span class="ico" aria-hidden="true">💡</span><span>CO₂ is a gas that plants use as food. With it, plants grow fast and a carpet is possible. Without it, easy plants still grow, but slowly. Not sure? Pick <b>No plants</b> for the easiest upkeep.</span></p>
+            <div class="cards c3">
               <button class="card" data-pick="planting" data-value="co2">
                 <span class="tick">✓</span>
                 <span class="icon">🌿</span>
-                <h3>Planted aquascape</h3>
-                <p>Live plants, a designed style and a CO₂ system. CO₂ is required for this look.</p>
-                <span class="badge">CO₂ included</span>
+                <h3>With CO₂</h3>
+                <p>Fast growth and any plant, including a carpet. The kit is included, and you refill the cylinder about once a year.</p>
+                <span class="badge">CO₂ kit · NPR 18,000</span>
+              </button>
+              <button class="card" data-pick="planting" data-value="low">
+                <span class="tick">✓</span>
+                <span class="icon">🌱</span>
+                <h3>Without CO₂</h3>
+                <p>Easy plants only, slower growth and less trimming. No kit, no refill, and a standard LED is enough.</p>
+                <span class="badge">Saves NPR 18,000</span>
               </button>
               <button class="card" data-pick="planting" data-value="none">
                 <span class="tick">✓</span>
@@ -851,6 +873,7 @@
                 <span class="style-body"><h3>Build it myself</h3><p>Full control. Nothing is locked, and you pick every stone, plant and fish.</p><span class="style-alias">Your own design</span></span>
               </button>
             </div>
+            <p class="photo-note" id="styleLowHint" hidden><b>Minimal rocks is hidden.</b> That style needs a carpet plant, and a carpet needs CO₂. Pick <b>With CO₂</b> on the planting step to see it here.</p>
             <p class="photo-note">Photos show real builds by our team, not your exact tank. We match the size and the budget with you.</p>
           </section>
 
@@ -858,7 +881,15 @@
           <section class="step" data-step="4">
             <h2>What goes inside?</h2>
             <p class="sub">Decorations, fish and equipment. Required items for the chosen style are locked; recommended gear is pre-selected, and you can change the rest.</p>
-            <p class="helper"><span class="ico" aria-hidden="true">💡</span><span>You can keep what we picked. We check every item with you on the visit.</span></p>
+                        <p class="helper"><span class="ico" aria-hidden="true">💡</span><span>You can keep what we picked. We check every item with you on the visit.</span></p>
+
+            <figure class="front-view">
+              <figcaption>Front view, drawn to scale</figcaption>
+              <div id="frontView"></div>
+              <div class="fv-legend"><span id="fvBed"></span><span id="fvLen"></span></div>
+              <p class="fv-caption" id="frontCaption"></p>
+            </figure>
+
             <div class="inside-note" id="insideNote" hidden></div>
 
             <div class="group">
@@ -912,6 +943,7 @@
                 <button class="chip" data-value="carpet">Carpet</button>
                 <button class="chip" data-value="stems">Stems &amp; moss</button>
               </div>
+              <p class="equip-note" id="plantsHint" hidden><b>Without CO₂:</b> easy plants grow well. Carpet and stem plants need CO₂, so they stay thin and algae takes over.</p>
             </div>
 
             <div class="group">
@@ -974,6 +1006,7 @@
               <div>
                 <strong>CO₂ system included</strong>
                 <span id="co2Text">Required for a planted tank — regulator, cylinder and diffuser. NPR 18,000, shown in the bill.</span>
+                <button type="button" class="co2-toggle" id="co2Toggle">− Remove CO₂ · save NPR 18,000</button>
               </div>
             </div>
 
@@ -1142,7 +1175,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const state = {
     step: 0,
     setting: null,
-    planting: null,            // 'co2' = planted | 'none' = no plants
+    planting: null,            // 'co2' = with CO2 | 'low' = plants, no CO2 | 'none' = no plants
     size: null,                // '60'..'180' | 'custom'
     dims: { l:null, w:null, h:null },
     style: null,
@@ -1158,7 +1191,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   const labels = {
     setting: { home:'Home or apartment', office:'Office or clinic', hospitality:'Café / hotel / restaurant' },
-    planting: { co2:'Planted · with CO₂', none:'No plants · without CO₂' },
+    planting: { co2:'Planted · with CO₂', low:'Planted · without CO₂', none:'No plants' },
     style: { planted:'Planted nature', iwagumi:'Iwagumi / aquascape', community:'Community freshwater', biotope:'Biotope', reef:'Marine reef' },
     fish: { community:'Community tropical', angelfish:'Angelfish / discus', cichlids:'Cichlids', bettas:'Bettas', goldfish:'Goldfish', 'reef-fish':'Marine reef fish', cleanup:'Shrimp & snails', team:'Team choice' },
     plants: { none:'No plants', easy:'Easy / low-tech', carpet:'Carpet', stems:'Stems & moss' },
@@ -1276,6 +1309,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const PLANT_NEEDS = { easy:'standard', stems:'planted', carpet:'planted' };
   const LIGHT_RANK = { own:0, standard:1, planted:2, reef:3 };
 
+  // Plants that will not grow well without CO₂. Easy plants manage without it.
+  const PLANT_CO2 = { easy:false, stems:true, carpet:true };
+
   // The biggest tank each filter suits. A shop rule of thumb, not a flow figure.
   const FILTER_UPTO = { sponge:60, internal:150, canister:400, sump:1000 };
   const FILTER_LABEL = { sponge:'sponge filter', internal:'internal filter', canister:'canister filter', sump:'sump' };
@@ -1299,6 +1335,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       out.push({ title:'A reef tank does not use CO₂',
         text:'Corals need clean salt water and a reef light, not a CO₂ kit.' });
     }
+    if (state.planting === 'low' && PLANT_CO2[state.plants]) {
+      out.push({ title:'These plants need CO₂',
+        text:'Without CO₂ a carpet and stem plants grow thin, and algae takes over. Easy plants suit this tank.',
+        fix:{ kind:'plants', value:'easy', label:'Use easy plants' } });
+    }
+    if (state.planting === 'co2' && state.plants === 'easy' && state.style !== 'reef') {
+      out.push({ title:'CO₂ is optional for easy plants',
+        text:'Easy plants grow well without CO₂. You can save NPR 18,000 and keep the same plants.',
+        fix:{ kind:'planting', value:'low', label:'Remove the CO₂ kit' } });
+    }
 
     const need = state.planting === 'none' ? null : PLANT_NEEDS[state.plants];
     if (need && light && light !== 'own' && LIGHT_RANK[light] < LIGHT_RANK[need]) {
@@ -1315,6 +1361,162 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         fix:{ kind:'filter', value:better, label:'Use the ' + FILTER_LABEL[better] } });
     }
     return out;
+  }
+
+  /* ---------- the front view: tank, bed, stone and plants, to scale ---------- */
+
+  function frontViewCaption(){
+    const fp = tankFootprint();
+    const h = tankHeight();
+    if (!fp || !h) return '';
+    const bits = [fp.l + ' × ' + fp.w + ' × ' + h + ' cm'];
+    const layers = substrateLayers();
+    if (layers.length) {
+      bits.push(layers.map(l => l.cap
+        ? '2 cm ' + l.spec.label.toLowerCase() + ' cap'
+        : l.info.depth + ' cm ' + l.spec.label.toLowerCase()).join(' + '));
+    }
+    const pieces = stonePieces();
+    if (pieces) bits.push(pieces + (pieces === 1 ? ' stone piece' : ' stone pieces'));
+    if (state.planting !== 'none' && state.plants !== 'none') bits.push(labels.plants[state.plants].toLowerCase());
+    bits.push((state.cabinet || '80') + ' cm cabinet');
+    return bits.join(' · ');
+  }
+
+  // One piece of stone: a simple rounded rock, wide at the base.
+  function rockPath(cx, baseY, w, h){
+    return 'M' + (cx - w / 2) + ',' + baseY +
+      'L' + (cx - w * 0.34) + ',' + (baseY - h * 0.78) +
+      'L' + (cx - w * 0.08) + ',' + (baseY - h) +
+      'L' + (cx + w * 0.32) + ',' + (baseY - h * 0.66) +
+      'L' + (cx + w / 2) + ',' + baseY + 'Z';
+  }
+
+  function frontViewSvg(){
+    const fp = tankFootprint();
+    const h = tankHeight();
+    if (!fp || !h || !fp.l || !fp.w) return null;
+
+    const padX = 26, padTop = 20, standH = 22, padBottom = 30;
+    const scale = 940 / fp.l;
+    const tankW = fp.l * scale;
+    const tankH = h * scale;
+    const W = tankW + padX * 2;
+    const H = padTop + tankH + standH + padBottom;
+    const x = padX, top = padTop, bottom = top + tankH;
+    const cols = { soil:'#463425', sand:'#ddc9a3', gravel:'#3f3a36' };
+    const part = [];
+
+    // The cabinet under the tank, drawn as a simple stand.
+    part.push('<rect x="' + (x - 8) + '" y="' + bottom + '" width="' + (tankW + 16) + '" height="' + standH +
+      '" rx="3" fill="#0a2430"/>');
+    part.push('<line x1="' + (x - 8) + '" y1="' + (bottom + 6) + '" x2="' + (x + tankW + 8) + '" y2="' + (bottom + 6) +
+      '" stroke="#15455a" stroke-width="1"/>');
+
+    // Water, then the bed from the bottom up.
+    part.push('<rect x="' + x + '" y="' + top + '" width="' + tankW + '" height="' + tankH + '" fill="#2b7d95" opacity="0.55"/>');
+    let bedTop = bottom;
+    substrateLayers().forEach(layer => {
+      const dh = (layer.cap ? 2 : layer.info.depth) * scale;
+      bedTop -= dh;
+      part.push('<rect x="' + x + '" y="' + bedTop + '" width="' + tankW + '" height="' + dh +
+        '" fill="' + (cols[layer.kind] || '#463425') + '"/>');
+    });
+
+    // Plants sit behind the stone; a carpet is drawn in front of it.
+    const leaf = '#2f8a4d';
+    const leafLight = '#57b06a';
+    const plantsOn = state.planting !== 'none' && state.plants !== 'none';
+
+    function drawCarpet(){
+      for (let i = 0; i < 34; i++) {
+        const cx = x + 4 + (i / 33) * (tankW - 8);
+        const gh = (2.2 + (i % 3) * 0.8) * scale;
+        part.push('<ellipse cx="' + cx + '" cy="' + (bedTop - gh * 0.35) + '" rx="' + (2.6 * scale) +
+          '" ry="' + (gh * 0.7) + '" fill="' + (i % 2 ? leaf : leafLight) + '"/>');
+      }
+    }
+
+    if (plantsOn && state.plants === 'stems') {
+      for (let i = 0; i < 8; i++) {
+        const cx = x + 20 + (i / 7) * (tankW - 40);
+        const gh = (13 + (i % 3) * 3) * scale;
+        const lw = Math.max(1.6, 1.2 * scale);
+        part.push('<path d="M' + (cx - lw / 2) + ',' + bedTop + 'L' + (cx - lw / 2) + ',' + (bedTop - gh) +
+          'L' + (cx + lw / 2) + ',' + (bedTop - gh) + 'L' + (cx + lw / 2) + ',' + bedTop + 'Z" fill="' + leaf + '"/>');
+        for (let k = 1; k <= 3; k++) {
+          const ly = bedTop - gh * (k / 3.4);
+          part.push('<ellipse cx="' + (cx - 1.4 * scale) + '" cy="' + ly + '" rx="' + (2.6 * scale) + '" ry="' + (1.3 * scale) + '" fill="' + leafLight + '"/>');
+          part.push('<ellipse cx="' + (cx + 1.5 * scale) + '" cy="' + (ly - 1.6 * scale) + '" rx="' + (2.4 * scale) + '" ry="' + (1.2 * scale) + '" fill="' + leaf + '"/>');
+        }
+      }
+    } else if (plantsOn && state.plants !== 'carpet') {
+      for (let i = 0; i < 7; i++) {
+        const cx = x + 34 + ((i * 0.37) % 1) * (tankW - 68);
+        const bh = (6 + (i % 3) * 2) * scale;
+        const bw = 7 * scale;
+        part.push('<ellipse cx="' + cx + '" cy="' + (bedTop - bh * 0.4) + '" rx="' + (bw / 2) + '" ry="' + (bh / 2) + '" fill="' + leaf + '"/>');
+        part.push('<ellipse cx="' + (cx - bw * 0.2) + '" cy="' + (bedTop - bh * 0.85) + '" rx="' + (bw / 3) + '" ry="' + (bh / 2.8) + '" fill="' + leafLight + '"/>');
+      }
+    }
+
+    // Stone pieces in front of the plants. A rock is wider than it is tall.
+    // They stand in small groups, not in one even row.
+    const widths = { seiryu:19, dragon:17, lava:12 };
+    const ratio = { seiryu:0.62, dragon:0.5, lava:0.34 };
+    const shades = { seiryu:'#7c8b90', dragon:'#8d7d63', lava:'#53514e' };
+    const order = [0.16, 0.34, 0.5, 0.66, 0.84, 0.24, 0.42, 0.58];
+    const list = [];
+    Object.keys(STONE).forEach(k => {
+      for (let i = 0; i < stoneQty(k); i++) list.push(k);
+    });
+    const shown = list.slice(0, order.length);
+    shown.forEach((k, i) => {
+      // With many pieces the rocks get smaller, so they still fit side by side.
+      const w = Math.min(widths[k] * scale, (tankW - 56) / shown.length * 1.35);
+      const bh = Math.min(w * ratio[k] * (0.82 + (i % 3) * 0.14), tankH * 0.5);
+      const cx = x + 28 + order[i] * (tankW - 56) + Math.sin(i * 2.1) * 6;
+      part.push('<path d="' + rockPath(cx, bedTop + 2, w, bh) + '" fill="' + shades[k] + '"/>');
+    });
+
+    if (plantsOn && state.plants === 'carpet') drawCarpet();
+
+    // Glass, and a line at the water surface.
+    part.push('<rect x="' + x + '" y="' + top + '" width="' + tankW + '" height="' + tankH +
+      '" fill="none" stroke="#bfe6ef" stroke-width="2" rx="2"/>');
+    part.push('<line x1="' + (x + 1) + '" y1="' + (top + 3) + '" x2="' + (x + tankW - 1) + '" y2="' + (top + 3) +
+      '" stroke="#ffffff" stroke-width="1" opacity="0.45"/>');
+
+    // The width, so the drawing is clearly to scale.
+    const dimY = bottom + standH + 12;
+    part.push('<line x1="' + x + '" y1="' + dimY + '" x2="' + (x + tankW) + '" y2="' + dimY + '" stroke="#8fd3e0" stroke-width="1"/>');
+    part.push('<line x1="' + x + '" y1="' + (dimY - 4) + '" x2="' + x + '" y2="' + (dimY + 4) + '" stroke="#8fd3e0" stroke-width="1"/>');
+    part.push('<line x1="' + (x + tankW) + '" y1="' + (dimY - 4) + '" x2="' + (x + tankW) + '" y2="' + (dimY + 4) + '" stroke="#8fd3e0" stroke-width="1"/>');
+
+    const bedCm = Math.round((bottom - bedTop) / scale * 10) / 10;
+
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
+      'Front view of a ' + fp.l + ' cm tank' +
+      (bedCm ? ' with a ' + bedCm + ' cm bed' : ' with no bed') + '">' + part.join('') + '</svg>';
+  }
+
+  function renderFrontView(){
+    const host = document.getElementById('frontView');
+    if (!host) return;
+    const cap = document.getElementById('frontCaption');
+    const svg = frontViewSvg();
+    if (!svg) {
+      host.innerHTML = '<p class="fv-empty">Pick a size and the front view appears here.</p>';
+      if (cap) cap.textContent = '';
+      return;
+    }
+    host.innerHTML = svg;
+    if (cap) cap.textContent = frontViewCaption();
+    const bedCell = document.getElementById('fvBed');
+    const lenCell = document.getElementById('fvLen');
+    const bedCm = substrateLayers().reduce((a, l) => a + (l.cap ? 2 : l.info.depth), 0);
+    if (bedCell) bedCell.textContent = bedCm ? bedCm + ' cm bed' : 'no bed';
+    if (lenCell) lenCell.textContent = (tankFootprint() || {}).l + ' cm wide';
   }
 
   function renderTankChecks(){
@@ -1775,7 +1977,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (fit) addFitBadge(card, fit);
     });
 
-    if (state.planting !== 'co2') return;
+    if (state.planting === 'none') return;
     document.querySelectorAll('[data-pick="style"].card').forEach(card => {
       const fit = fitFor(selectionFor({ style: card.dataset.value }));
       if (fit) addFitBadge(card, fit);
@@ -1990,7 +2192,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   function applyEquipRecommendations(style, reset){
-    const rec = (style && RECOMMEND[style]) || RECOMMEND_GENERIC;
+    const rec = { ...((style && RECOMMEND[style]) || RECOMMEND_GENERIC) };
+    // Without CO2 the plants need less light, so a standard LED is the right pick.
+    if (state.planting === 'low' && LIGHT_RANK[rec.light] > LIGHT_RANK.standard) rec.light = 'standard';
     Object.keys(EQUIP).forEach(key => {
       if ((reset || !state.equip[key]) && (style || state.planting)) state.equip[key] = rec[key];
       const group = document.querySelector('[data-equip="' + key + '"]');
@@ -2008,6 +2212,46 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       : (state.planting === 'none'
         ? 'Recommended for a no-plants tank. Pre-selected — change anything you like.'
         : 'Recommended gear is marked for your tank. Pick anything else if you prefer.');
+  }
+
+  // The CO₂ panel also switches the build between with and without CO₂.
+  function syncCo2Box(style){
+    const box = document.getElementById('co2Included');
+    if (!box) return;
+    const btn = document.getElementById('co2Toggle');
+    const strong = box.querySelector('strong');
+    const text = document.getElementById('co2Text');
+    const lock = box.querySelector('.lock');
+    if (style === 'reef') {
+      box.hidden = false;
+      if (lock) lock.hidden = false;
+      strong.textContent = 'Marine system included';
+      text.textContent = 'Saltwater reef — marine salt and additives replace CO₂. Shown in the bill.';
+      if (btn) btn.hidden = true;
+      return;
+    }
+    if (btn) btn.hidden = false;
+    if (lock) lock.hidden = true;
+    box.hidden = state.planting !== 'co2' && state.planting !== 'low';
+    if (state.planting === 'co2') {
+      strong.textContent = 'CO₂ system included';
+      text.textContent = 'Regulator, cylinder and diffuser. Plants grow fast and a carpet is possible. NPR 18,000, shown in the bill.';
+      if (btn) btn.textContent = '− Remove CO₂ · save NPR 18,000';
+    } else if (state.planting === 'low') {
+      strong.textContent = 'No CO₂ kit';
+      text.textContent = 'Easy plants only. You save NPR 18,000 against the same tank with CO₂, and there is no refill to pay.';
+      if (btn) btn.textContent = '+ Add CO₂ · NPR 18,000';
+    }
+  }
+
+  // Iwagumi needs a carpet, and a carpet needs CO₂, so hide it without CO₂.
+  function syncStyleAvailability(){
+    const low = state.planting === 'low';
+    document.querySelectorAll('[data-pick="style"]').forEach(card => {
+      if (card.dataset.value === 'iwagumi') card.hidden = low;
+    });
+    const hint = document.getElementById('styleLowHint');
+    if (hint) hint.hidden = !low;
   }
 
   function syncInsideUI(applyDefaults){
@@ -2047,6 +2291,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (state.mode === 'custom') {
       const allHard = ['soil','sand','gravel','stone','driftwood','rocks'];
       const allPlants = ['none','easy','carpet','stems'];
+      if (!allPlants.includes(state.plants)) state.plants = 'easy';
       const allFish = ['community','angelfish','cichlids','bettas','goldfish','cleanup','team']
         .filter(f => fishFits(f, state.size));
       if (state.style === 'reef') allFish.splice(0, allFish.length, 'reef-fish', 'cleanup', 'team');
@@ -2060,7 +2305,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       setChips('[data-multi="fish"] .chip', allFish, state.fish);
 
       plantsGroup.hidden = false;
-      co2Box.hidden = state.planting !== 'co2';
+      syncCo2Box(style);
       applyEquipRecommendations(style, applyDefaults);
 
       note.hidden = false;
@@ -2082,20 +2327,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const c = COMPAT[style];
     const allowedFish = c.fish.filter(f => fishFits(f, state.size));
     const required = REQUIRED[style];
+    const stylePlants = c.plants;
 
     if (applyDefaults) {
       state.hardscape = [...new Set([...c.defaults.hardscape, ...required.hardscape])];
-      state.plants = c.defaults.plants;
+      state.plants = stylePlants.includes(c.defaults.plants) ? c.defaults.plants : stylePlants[0];
       state.fish = [allowedFish.includes(c.defaults.fish) ? c.defaults.fish : allowedFish[0]].filter(Boolean);
       if (state.hardscape.includes('stone')) state.stones = { ...(STONE_DEFAULTS[style] || { seiryu:4 }) };
     } else {
       state.hardscape = state.hardscape.filter(v => c.hardscape.includes(v));
       required.hardscape.forEach(v => { if (!state.hardscape.includes(v)) state.hardscape.push(v); });
-      if (!c.plants.includes(state.plants)) state.plants = c.plants[0];
+      if (!stylePlants.includes(state.plants)) state.plants = stylePlants[0];
       state.fish = fishList(state).filter(f => allowedFish.includes(f));
       if (!state.fish.length) state.fish = [allowedFish[0]].filter(Boolean);
     }
-    if (required.plants.length) state.plants = required.plants[0];
+    if (required.plants.length && stylePlants.includes(required.plants[0])) state.plants = required.plants[0];
 
     // Keep the Stone chip and the stone pieces in step. A style that allows
     // stone keeps the chip on while pieces are picked. A style with no stone
@@ -2110,18 +2356,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
 
     setChips('[data-multi="hardscape"] .chip', c.hardscape, state.hardscape, required.hardscape);
-    setChips('[data-single="plants"] .chip', c.plants, [state.plants], required.plants);
+    setChips('[data-single="plants"] .chip', stylePlants, [state.plants],
+      required.plants.filter(p => stylePlants.includes(p)));
     setChips('[data-multi="fish"] .chip', allowedFish, state.fish);
 
     plantsGroup.hidden = false;
-    co2Box.hidden = style === 'reef';
-    if (style === 'reef') {
-      co2Box.querySelector('strong').textContent = 'Marine system included';
-      document.getElementById('co2Text').textContent = 'Saltwater reef — marine salt and additives replace CO₂. Shown in the bill.';
-    } else {
-      co2Box.querySelector('strong').textContent = 'CO₂ system included';
-      document.getElementById('co2Text').textContent = 'Required for a planted tank — regulator, cylinder and diffuser. NPR 18,000, shown in the bill.';
-    }
+    syncCo2Box(style);
 
     applyEquipRecommendations(style, applyDefaults);
 
@@ -2304,7 +2544,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!state.setting) return 0;
     if (!state.planting) return 1;
     if (!sizeReady()) return 2;
-    if (state.planting === 'co2' && !state.style && state.mode !== 'custom') return 3;
+    if (state.planting !== 'none' && !state.style && state.mode !== 'custom') return 3;
     return 5;
   }
 
@@ -2367,6 +2607,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         } else if (state.size === 'custom' && !dimsLitres(state.dims)) {
           state.size = null;
         }
+        if (state.planting === 'low' && state.style === 'iwagumi') state.style = 'planted';
         syncSizeUI();
         syncInsideUI(true);
         updatePlantingNote();
@@ -2464,18 +2705,53 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const btn = e.target.closest('[data-fix]');
     if (!btn) return;
     const [kind, value] = btn.dataset.fix.split(':');
-    state.equip[kind] = value;
+    if (kind === 'planting' || kind === 'plants') {
+      state[kind] = value;
+      if (state.planting === 'low' && state.plants !== 'easy') state.plants = 'easy';
+      if (state.style === 'iwagumi') state.style = 'planted';
+      syncSizeUI();
+      syncInsideUI(false);
+      updatePlantingNote();
+      syncPicks();
+      say(kind === 'planting'
+        ? (value === 'co2' ? 'Added the CO₂ kit to the build.' : 'Removed the CO₂ kit. You save NPR 18,000.')
+        : 'Changed the plants to the ones that suit this tank.');
+    } else {
+      state.equip[kind] = value;
+      say('Changed the ' + kind + ' to the one that fits this tank.');
+    }
     renderSummary();
-    say('Changed the ' + kind + ' to the one that fits this tank.');
   });
+
+  // One tap adds or removes the CO₂ kit. The bill follows at once.
+  const co2Switch = document.getElementById('co2Toggle');
+  if (co2Switch) {
+    co2Switch.addEventListener('click', () => {
+      state.planting = state.planting === 'co2' ? 'low' : 'co2';
+      if (state.planting === 'low' && state.plants !== 'easy') state.plants = 'easy';
+      if (state.planting === 'low' && state.style === 'iwagumi') state.style = 'planted';
+      syncSizeUI();
+      syncInsideUI(false);
+      updatePlantingNote();
+      syncPicks();
+      say(state.planting === 'co2'
+        ? 'CO₂ kit added to the build.'
+        : 'CO₂ kit removed. The same tank costs NPR 18,000 less.');
+      renderSummary();
+    });
+  }
 
   function updatePlantingNote(){
     const note = document.getElementById('plantingNote');
     if (!state.planting) { note.hidden = true; return; }
     note.hidden = false;
-    note.innerHTML = state.planting === 'none'
-      ? '<strong>No plants · no CO₂</strong>Next you enter your own dimensions. The style step is skipped, so you go straight to fish, decorations and equipment.'
-      : '<strong>Planted · CO₂ required</strong>Next you pick a size, then a style. The style locks the hardscape, plants and gear it cannot work without.';
+    if (state.planting === 'none') {
+      note.innerHTML = '<strong>No plants · no CO₂</strong>Next you enter your own dimensions. The style step is skipped, so you go straight to fish, decorations and equipment.';
+    } else if (state.planting === 'low') {
+      note.innerHTML = '<strong>Planted · without CO₂</strong>You save NPR 18,000 and skip the refill. Easy plants only — carpet and stem plants need CO₂. Next you pick a size, then a style.';
+    } else {
+      note.innerHTML = '<strong>Planted · with CO₂</strong>Fast growth, any plant, and a carpet is possible. The kit is in the bill at NPR 18,000. Next you pick a size, then a style.';
+    }
   }
 
   function equipText(){
@@ -2493,11 +2769,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function co2Text(){
     if (state.planting === 'none') return 'None';
-    if (state.planting === 'co2') return state.style === 'reef' ? 'Marine · no CO₂' : 'Included';
+    if (state.style === 'reef') return 'Marine · no CO₂';
+    if (state.planting === 'co2') return 'Included · NPR 18,000';
+    if (state.planting === 'low') return 'Not needed';
     return null;
   }
 
   function renderSummary(){
+    syncStyleAvailability();
+    const plantsHint = document.getElementById('plantsHint');
+    if (plantsHint) plantsHint.hidden = state.planting !== 'low';
     const budgetText = state.budget === 'other'
       ? (state.budgetAmount ? 'NPR ' + state.budgetAmount.toLocaleString('en-IN') : 'Other amount')
       : (state.budget ? labels.budget[state.budget] : null);
@@ -3237,6 +3518,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     renderBudgetSample();
     updateSizeInfo();
     renderTankChecks();
+    renderFrontView();
     saveLocal();
     document.querySelectorAll('.chip').forEach(chip => {
       chip.setAttribute('aria-pressed', chip.classList.contains('is-selected') ? 'true' : 'false');
